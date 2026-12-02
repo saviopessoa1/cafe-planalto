@@ -1,0 +1,70 @@
+sudo containerlab inspect -t cafeplanalto.clab.yml
+15:14:18 INFO Parsing & checking topology file=cafeplanalto.clab.yml
+[1m╭[0m[1m──────────────────────────────────[0m[1m┬[0m[1m─────────────────────────────────────────────────[0m[1m┬[0m[1m───────────[0m[1m┬[0m[1m────────────────[0m[1m╮[0m
+[1m│[0m[1m               Name               [0m[1m│[0m[1m                    Kind/Image                   [0m[1m│[0m[1m   State   [0m[1m│[0m[1m IPv4/6 Address [0m[1m│[0m
+[1m├[0m[1m──────────────────────────────────[0m[1m┼[0m[1m─────────────────────────────────────────────────[0m[1m┼[0m[1m───────────[0m[1m┼[0m[1m────────────────[0m[1m┤[0m
+│ clab-cafeplanalto-api            │ linux                                           │ running   │ 172.30.0.9     │
+│                                  │ cafeplanalto/api:local                          │           │ N/A            │
+├──────────────────────────────────┼─────────────────────────────────────────────────┼───────────┼────────────────┤
+│ clab-cafeplanalto-cliente-carga  │ linux                                           │ running   │ 172.30.0.5     │
+│                                  │ cafeplanalto/carga:local                        │           │ N/A            │
+├──────────────────────────────────┼─────────────────────────────────────────────────┼───────────┼────────────────┤
+│ clab-cafeplanalto-db             │ linux                                           │ running   │ 172.30.0.6     │
+│                                  │ cafeplanalto/banco:local                        │           │ N/A            │
+├──────────────────────────────────┼─────────────────────────────────────────────────┼───────────┼────────────────┤
+│ clab-cafeplanalto-dns            │ linux                                           │ running   │ 172.30.0.7     │
+│                                  │ cafeplanalto/dns:local                          │           │ N/A            │
+├──────────────────────────────────┼─────────────────────────────────────────────────┼───────────┼────────────────┤
+│ clab-cafeplanalto-r-filial       │ linux                                           │ running   │ 172.30.0.10    │
+│                                  │ cafeplanalto/rede:local                         │           │ N/A            │
+├──────────────────────────────────┼─────────────────────────────────────────────────┼───────────┼────────────────┤
+│ clab-cafeplanalto-r-matriz       │ linux                                           │ running   │ 172.30.0.2     │
+│                                  │ cafeplanalto/rede:local                         │           │ N/A            │
+├──────────────────────────────────┼─────────────────────────────────────────────────┼───────────┼────────────────┤
+│ clab-cafeplanalto-sonda          │ linux                                           │ running   │ 172.30.0.3     │
+│                                  │ cafeplanalto/sonda:local                        │           │ N/A            │
+├──────────────────────────────────┼─────────────────────────────────────────────────┼───────────┼────────────────┤
+│ clab-cafeplanalto-teste-gerencia │ linux                                           │ running   │ 172.30.0.8     │
+│                                  │ cafeplanalto/rede:local                         │           │ N/A            │
+├──────────────────────────────────┼─────────────────────────────────────────────────┼───────────┼────────────────┤
+│ clab-cafeplanalto-web            │ linux                                           │ running   │ 172.30.0.4     │
+│                                  │ cafeplanalto/web:local                          │           │ N/A            │
+├──────────────────────────────────┼─────────────────────────────────────────────────┼───────────┼────────────────┤
+│ clab-cafeplanalto-zabbix-db      │ linux                                           │ running   │ 172.30.0.11    │
+│                                  │ postgres:16-alpine                              │           │ N/A            │
+├──────────────────────────────────┼─────────────────────────────────────────────────┼───────────┼────────────────┤
+│ clab-cafeplanalto-zabbix-server  │ linux                                           │ running   │ 172.30.0.12    │
+│                                  │ zabbix/zabbix-server-pgsql:alpine-8.0-latest    │           │ N/A            │
+├──────────────────────────────────┼─────────────────────────────────────────────────┼───────────┼────────────────┤
+│ clab-cafeplanalto-zabbix-web     │ linux                                           │ running   │ 172.30.0.13    │
+│                                  │ zabbix/zabbix-web-nginx-pgsql:alpine-8.0-latest │ (healthy) │ N/A            │
+╰──────────────────────────────────┴─────────────────────────────────────────────────┴───────────┴────────────────╯
+sudo docker ps -a --format "table {{.Names}}\t{{.Status}}\t{{.Image}}"
+NAMES                              STATUS                       IMAGE
+cafeplanalto-grafana               Up About an hour             grafana/grafana:12.1.0
+cafeplanalto-alloy                 Up About an hour             grafana/alloy:v1.9.2
+cafeplanalto-loki                  Up About an hour             grafana/loki:3.5.0
+cafeplanalto-blackbox-exporter     Up About an hour             prom/blackbox-exporter:v0.26.0
+cafeplanalto-nginx-exporter        Up About an hour             nginx/nginx-prometheus-exporter:1.4.2
+cafeplanalto-postgres-exporter     Up About an hour             prometheuscommunity/postgres-exporter:v0.17.1
+cafeplanalto-cadvisor              Up About an hour (healthy)   ghcr.io/google/cadvisor:0.55.1
+cafeplanalto-node-exporter         Up About an hour             prom/node-exporter:v1.9.1
+cafeplanalto-prometheus            Up About an hour             prom/prometheus:v3.5.0
+cafeplanalto-alertmanager          Up About an hour             prom/alertmanager:v0.28.1
+clab-cafeplanalto-zabbix-db        Up About an hour             postgres:16-alpine
+clab-cafeplanalto-zabbix-server    Up About an hour             zabbix/zabbix-server-pgsql:alpine-8.0-latest
+clab-cafeplanalto-zabbix-web       Up About an hour (healthy)   zabbix/zabbix-web-nginx-pgsql:alpine-8.0-latest
+clab-cafeplanalto-sonda            Up About an hour             cafeplanalto/sonda:local
+clab-cafeplanalto-db               Up About an hour             cafeplanalto/banco:local
+clab-cafeplanalto-api              Up About an hour             cafeplanalto/api:local
+clab-cafeplanalto-dns              Up About an hour             cafeplanalto/dns:local
+clab-cafeplanalto-teste-gerencia   Up About an hour             cafeplanalto/rede:local
+clab-cafeplanalto-web              Up About an hour             cafeplanalto/web:local
+clab-cafeplanalto-cliente-carga    Up About an hour             cafeplanalto/carga:local
+clab-cafeplanalto-r-filial         Up About an hour             cafeplanalto/rede:local
+clab-cafeplanalto-r-matriz         Up About an hour             cafeplanalto/rede:local
+zen_robinson                       Exited (0) 5 hours ago       hello-world
+free -h
+               total        used        free      shared  buff/cache   available
+Mem:           4.8Gi       1.7Gi        78Mi       127Mi       3.3Gi       3.1Gi
+Swap:          4.0Gi       5.5Mi       4.0Gi

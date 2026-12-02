@@ -1,0 +1,3 @@
+CREATE TABLE produtos(id SERIAL PRIMARY KEY,nome TEXT NOT NULL,categoria TEXT NOT NULL,preco NUMERIC(10,2) NOT NULL CHECK(preco>0));
+CREATE TABLE pedidos(id SERIAL PRIMARY KEY,produto_id INT REFERENCES produtos(id),quantidade INT NOT NULL CHECK(quantidade>0),valor NUMERIC(10,2) NOT NULL,criado_em TIMESTAMPTZ DEFAULT now());
+INSERT INTO produtos(nome,categoria,preco) VALUES ('Planalto Clássico 250g','Torra média',34.90),('Serra do Periperi 250g','Torra clara',42.90),('Reserva da Chapada 250g','Torra média',49.90),('Espresso Intenso 250g','Torra escura',39.90),('Microlote Frutado 250g','Torra clara',59.90),('Blend da Casa 500g','Torra média',64.90);

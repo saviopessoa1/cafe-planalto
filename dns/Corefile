@@ -1,0 +1,25 @@
+cafeplanalto.lab:53 {
+    hosts {
+        ttl 5
+        172.20.10.20 loja.cafeplanalto.lab
+        172.20.10.10 dns.cafeplanalto.lab
+        172.20.10.20 web.cafeplanalto.lab
+        172.20.10.21 api.cafeplanalto.lab
+        172.20.10.22 db.cafeplanalto.lab
+        172.20.20.20 cliente-carga.cafeplanalto.lab
+        172.20.20.30 sonda.cafeplanalto.lab
+        172.20.99.10 zabbix-server.cafeplanalto.lab
+        172.20.99.11 zabbix-web.cafeplanalto.lab
+        172.20.99.12 zabbix-db.cafeplanalto.lab
+        172.20.99.50 teste-gerencia.cafeplanalto.lab
+        172.20.99.1 r-matriz.cafeplanalto.lab
+        172.20.20.1 r-filial.cafeplanalto.lab
+    }
+    errors
+}
+
+.:53 {
+    forward . 1.1.1.1 8.8.8.8
+    cache 30
+    errors
+}

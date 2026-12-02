@@ -1,0 +1,23 @@
+NAMES                              STATUS                    IMAGE
+cafeplanalto-cadvisor              Up 38 minutes (healthy)   ghcr.io/google/cadvisor:0.55.1
+cafeplanalto-alloy                 Up 50 minutes             grafana/alloy:v1.9.2
+cafeplanalto-loki                  Up 50 minutes             grafana/loki:3.5.0
+cafeplanalto-grafana               Up 46 minutes             grafana/grafana:12.1.0
+cafeplanalto-prometheus            Up About an hour          prom/prometheus:v3.5.0
+cafeplanalto-alertmanager          Up About an hour          prom/alertmanager:v0.28.1
+cafeplanalto-blackbox-exporter     Up About an hour          prom/blackbox-exporter:v0.26.0
+cafeplanalto-nginx-exporter        Up About an hour          nginx/nginx-prometheus-exporter:1.4.2
+cafeplanalto-postgres-exporter     Up About an hour          prometheuscommunity/postgres-exporter:v0.17.1
+cafeplanalto-node-exporter         Up About an hour          prom/node-exporter:v1.9.1
+clab-cafeplanalto-zabbix-db        Up 3 hours                postgres:16-alpine
+clab-cafeplanalto-zabbix-web       Up 3 hours (healthy)      zabbix/zabbix-web-nginx-pgsql:alpine-8.0-latest
+clab-cafeplanalto-zabbix-server    Up 3 hours                zabbix/zabbix-server-pgsql:alpine-8.0-latest
+clab-cafeplanalto-r-matriz         Up 3 hours                cafeplanalto/rede:local
+clab-cafeplanalto-r-filial         Up 3 hours                cafeplanalto/rede:local
+clab-cafeplanalto-web              Up 3 hours                ca0bc698170a
+clab-cafeplanalto-dns              Up 3 hours                ab9b6d1be5cd
+clab-cafeplanalto-teste-gerencia   Up 3 hours                cafeplanalto/rede:local
+clab-cafeplanalto-api              Up 2 hours                cc82710e9721
+clab-cafeplanalto-cliente-carga    Up 3 hours                cafeplanalto/carga:local
+clab-cafeplanalto-db               Up 3 hours                585bc563ccaa
+clab-cafeplanalto-sonda            Up 3 hours                cafeplanalto/sonda:local

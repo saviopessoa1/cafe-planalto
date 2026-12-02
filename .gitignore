@@ -1,0 +1,35 @@
+clab-cafeplanalto/
+*.log
+.env
+__pycache__/
+
+monitoramento/segredos/
+
+# Dados persistentes do laboratorio
+dados/
+*.dump
+*.tar.gz
+*.backup
+*.antes-zabbix
+
+# Configuracoes privadas
+monitoramento/alertmanager/alertmanager.yml
+.env.*
+!.env.example
+
+# Metadados do Windows
+*:Zone.Identifier
+
+# Arquivos privados e locais
+monitoramento/segredos/
+monitoramento/alertmanager/alertmanager.yml
+dados/
+clab-cafeplanalto/
+.env
+.env.*
+!.env.example
+*.dump
+*.backup
+*.log
+__pycache__/
+*:Zone.Identifier

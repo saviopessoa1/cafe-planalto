@@ -1,0 +1,15 @@
+api | 172.20.10.21:3000 | up
+blackbox | localhost:9115 | up
+blackbox_dns | 172.20.10.10:53 | up
+blackbox_http | http://172.20.10.20/ | up
+blackbox_http | http://172.20.10.20/produtos | up
+blackbox_http | http://172.20.10.21:3000/health | up
+blackbox_icmp | 172.20.99.1 | up
+blackbox_icmp | 172.20.20.1 | up
+blackbox_icmp | 172.20.20.20 | up
+blackbox_icmp | 172.20.20.30 | up
+cadvisor | localhost:8082 | up
+nginx | localhost:9113 | up
+node | 172.30.0.1:9100 | up
+postgres | localhost:9187 | up
+prometheus | localhost:9090 | up

@@ -1,0 +1,3 @@
+CREATE TABLE produtos(id SERIAL PRIMARY KEY,nome TEXT NOT NULL,categoria TEXT NOT NULL,preco NUMERIC(10,2) NOT NULL CHECK(preco>0));
+CREATE TABLE pedidos(id SERIAL PRIMARY KEY,produto_id INT REFERENCES produtos(id),quantidade INT NOT NULL CHECK(quantidade>0),valor NUMERIC(10,2) NOT NULL,criado_em TIMESTAMPTZ DEFAULT now());
+INSERT INTO produtos(nome,categoria,preco) VALUES ('Mochila tática 30L','Tático',189.90),('Cinto utilitário','Tático',59.90),('Boné verde militar','Tático',49.90),('Colete de hidratação','Running',149.90),('Meias de corrida','Running',39.90),('Cinto de corrida','Running',69.90),('Garrafa esportiva','Running',49.90),('Lanterna de cabeça','Outdoor',89.90);

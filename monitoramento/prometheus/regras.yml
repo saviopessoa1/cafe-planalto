@@ -1,0 +1,110 @@
+groups:
+  - name: cafe_planalto
+    rules:
+      - alert: AlvoIndisponivel
+        expr: up == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Alvo indisponivel: {{ $labels.instance }}"
+
+      - alert: ServicoInacessivel
+        expr: probe_success{job!="blackbox_dns"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Falha de conectividade: {{ $labels.instance }}"
+
+      - alert: BancoIndisponivel
+        expr: pg_up == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "PostgreSQL indisponivel"
+
+      - alert: NginxIndisponivel
+        expr: nginx_up == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Nginx indisponivel"
+
+      - alert: LatenciaElevada
+        expr: histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{rota=~"/produtos|/pedidos"}[2m]))) > 0.3
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Latencia P95 acima de 300ms"
+
+      - alert: TaxaErrosElevada
+        expr: sum(rate(http_requests_total{status=~"5..",rota=~"/produtos|/pedidos"}[2m])) / clamp_min(sum(rate(http_requests_total{rota=~"/produtos|/pedidos"}[2m])), 0.000001) > 0.05
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Taxa de erros HTTP acima de 5%"
+
+      - alert: MemoriaElevada
+        expr: (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * 100 > 85
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Utilizacao de memoria acima de 85%"
+
+      - alert: CPUElevada
+        expr: 100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[2m]))) > 85
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Utilizacao de CPU acima de 85%"
+
+  - name: cafe_planalto_slos
+    rules:
+      - alert: SLODisponibilidadeViolado
+        expr: avg_over_time(probe_success{job="blackbox_http",instance="http://172.20.10.20/produtos"}[24h]) < 0.995
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Disponibilidade observada em 24h abaixo de 99,5%"
+
+      - alert: OrcamentoErroBaixo
+        expr: (1 - avg_over_time(probe_success{job="blackbox_http",instance="http://172.20.10.20/produtos"}[1h])) / 0.005 > 0.75 and (1 - avg_over_time(probe_success{job="blackbox_http",instance="http://172.20.10.20/produtos"}[1h])) / 0.005 < 1
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Mais de 75% do orcamento de erro de 1h consumido"
+
+      - alert: OrcamentoErroEsgotado
+        expr: (1 - avg_over_time(probe_success{job="blackbox_http",instance="http://172.20.10.20/produtos"}[1h])) / 0.005 >= 1
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Orcamento de erro de 1h totalmente consumido"
+
+  - name: cafe_planalto_dns
+    rules:
+      - alert: DNSIndisponivel
+        expr: probe_success{job="blackbox_dns"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "DNS interno indisponivel ou resposta incorreta"
+
+      - alert: DNSRespostaLenta
+        expr: probe_duration_seconds{job="blackbox_dns"} > 0.2 and probe_success{job="blackbox_dns"} == 1
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Consulta DNS acima de 200ms"

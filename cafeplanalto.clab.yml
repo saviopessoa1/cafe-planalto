@@ -1,0 +1,185 @@
+name: cafeplanalto
+mgmt:
+  network: clab-mgmt
+  ipv4-subnet: 172.30.0.0/24
+topology:
+  nodes:
+    r-matriz:
+      kind: linux
+      image: cafeplanalto/rede:local
+      exec:
+      - sysctl -w net.ipv4.ip_forward=1
+      - ip link set eth1 up
+      - ip addr replace 10.0.0.1/30 dev eth1
+      - ip link set eth2 up
+      - ip addr replace 172.20.10.1/24 dev eth2
+      - ip link set eth3 up
+      - ip addr replace 172.20.99.1/24 dev eth3
+      - ip route replace 172.20.20.0/24 via 10.0.0.2
+      - snmpd -C -c /etc/snmp/snmpd.conf
+    r-filial:
+      kind: linux
+      image: cafeplanalto/rede:local
+      exec:
+      - sysctl -w net.ipv4.ip_forward=1
+      - ip link set eth1 up
+      - ip addr replace 10.0.0.2/30 dev eth1
+      - ip link set eth2 up
+      - ip addr replace 172.20.20.1/24 dev eth2
+      - ip route replace 172.20.10.0/24 via 10.0.0.1
+      - ip route replace 172.20.99.0/24 via 10.0.0.1
+      - snmpd -C -c /etc/snmp/snmpd.conf
+    sw-servicos:
+      kind: bridge
+    sw-gerencia:
+      kind: bridge
+    sw-filial:
+      kind: bridge
+    dns:
+      kind: linux
+      image: cafeplanalto/dns:local
+      exec:
+      - ip link set eth1 up
+      - ip addr replace 172.20.10.10/24 dev eth1
+      - ip route replace 172.20.0.0/16 via 172.20.10.1
+      - ip route replace 10.0.0.0/30 via 172.20.10.1
+    web:
+      kind: linux
+      image: cafeplanalto/web:local
+      exec:
+      - ip link set eth1 up
+      - ip addr replace 172.20.10.20/24 dev eth1
+      - ip route replace 172.20.0.0/16 via 172.20.10.1
+      - ip route replace 10.0.0.0/30 via 172.20.10.1
+      - sh -c 'printf "nameserver 172.20.10.10\n" > /etc/resolv.conf'
+      ports:
+      - 127.0.0.1:8080:80
+    api:
+      kind: linux
+      image: cafeplanalto/api:local
+      exec:
+      - ip link set eth1 up
+      - ip addr replace 172.20.10.21/24 dev eth1
+      - ip route replace 172.20.0.0/16 via 172.20.10.1
+      - ip route replace 10.0.0.0/30 via 172.20.10.1
+      - sh -c 'printf "nameserver 172.20.10.10\n" > /etc/resolv.conf'
+      env:
+        DATABASE_URL: postgres://cafeplanalto:laboratorio_local@172.20.10.22:5432/cafeplanalto
+    db:
+      kind: linux
+      image: cafeplanalto/banco:local
+      exec:
+      - ip link set eth1 up
+      - ip addr replace 172.20.10.22/24 dev eth1
+      - ip route replace 172.20.0.0/16 via 172.20.10.1
+      - ip route replace 10.0.0.0/30 via 172.20.10.1
+      - sh -c 'printf "nameserver 172.20.10.10\n" > /etc/resolv.conf'
+      env:
+        POSTGRES_DB: cafeplanalto
+        POSTGRES_USER: cafeplanalto
+        POSTGRES_PASSWORD: laboratorio_local
+    cliente-carga:
+      kind: linux
+      image: cafeplanalto/carga:local
+      exec:
+      - ip link set eth1 up
+      - ip addr replace 172.20.20.20/24 dev eth1
+      - ip route replace 172.20.0.0/16 via 172.20.20.1
+      - ip route replace 10.0.0.0/30 via 172.20.20.1
+      - sh -c 'printf "nameserver 172.20.10.10\n" > /etc/resolv.conf'
+    sonda:
+      kind: linux
+      image: cafeplanalto/sonda:local
+      exec:
+      - ip link set eth1 up
+      - ip addr replace 172.20.20.30/24 dev eth1
+      - ip route replace 172.20.0.0/16 via 172.20.20.1
+      - ip route replace 10.0.0.0/30 via 172.20.20.1
+      - sh -c 'printf "nameserver 172.20.10.10\n" > /etc/resolv.conf'
+    teste-gerencia:
+      kind: linux
+      image: cafeplanalto/rede:local
+      exec:
+      - ip link set eth1 up
+      - ip addr replace 172.20.99.50/24 dev eth1
+      - ip route replace 172.20.0.0/16 via 172.20.99.1
+      - ip route replace 10.0.0.0/30 via 172.20.99.1
+      - sh -c 'printf "nameserver 172.20.10.10\n" > /etc/resolv.conf'
+    zabbix-db:
+      kind: linux
+      image: postgres:16-alpine
+      binds:
+      - ./dados/zabbix-db:/var/lib/postgresql/data
+      env:
+        POSTGRES_DB: zabbix
+        POSTGRES_USER: zabbix
+        POSTGRES_PASSWORD: zabbix_lab_local
+    zabbix-server:
+      kind: linux
+      image: zabbix/zabbix-server-pgsql:alpine-8.0-latest
+      env:
+        DB_SERVER_HOST: 172.20.99.12
+        POSTGRES_DB: zabbix
+        POSTGRES_USER: zabbix
+        POSTGRES_PASSWORD: zabbix_lab_local
+        ZBX_CACHESIZE: 32M
+        ZBX_HISTORYCACHESIZE: 16M
+        ZBX_TRENDCACHESIZE: 8M
+    zabbix-web:
+      kind: linux
+      image: zabbix/zabbix-web-nginx-pgsql:alpine-8.0-latest
+      env:
+        DB_SERVER_HOST: 172.20.99.12
+        POSTGRES_DB: zabbix
+        POSTGRES_USER: zabbix
+        POSTGRES_PASSWORD: zabbix_lab_local
+        ZBX_SERVER_HOST: 172.20.99.10
+        PHP_TZ: America/Bahia
+      ports:
+      - 127.0.0.1:8081:8080
+  links:
+  - endpoints:
+    - r-matriz:eth1
+    - r-filial:eth1
+  - endpoints:
+    - r-matriz:eth2
+    - sw-servicos:cp-s1
+  - endpoints:
+    - r-matriz:eth3
+    - sw-gerencia:cp-g1
+  - endpoints:
+    - r-filial:eth2
+    - sw-filial:cp-f1
+  - endpoints:
+    - dns:eth1
+    - sw-servicos:cp-s4
+  - endpoints:
+    - web:eth1
+    - sw-servicos:cp-s5
+  - endpoints:
+    - api:eth1
+    - sw-servicos:cp-s6
+  - endpoints:
+    - db:eth1
+    - sw-servicos:cp-s7
+  - endpoints:
+    - cliente-carga:eth1
+    - sw-filial:cp-f8
+  - endpoints:
+    - sonda:eth1
+    - sw-filial:cp-f9
+  - endpoints:
+    - teste-gerencia:eth1
+    - sw-gerencia:cp-g10
+
+  - endpoints:
+    - zabbix-db:eth1
+    - sw-gerencia:cp-g11
+
+  - endpoints:
+    - zabbix-server:eth1
+    - sw-gerencia:cp-g12
+
+  - endpoints:
+    - zabbix-web:eth1
+    - sw-gerencia:cp-g13

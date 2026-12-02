@@ -1,0 +1,178 @@
+zabbix_export:
+  version: '8.0'
+  host_groups:
+    - uuid: 3d99a0b45b1b4e05aa5cd857d6485349
+      name: 'Cafe Planalto'
+  hosts:
+    - host: api
+      name: api
+      templates:
+        - name: 'Linux by Zabbix agent'
+      groups:
+        - name: 'Cafe Planalto'
+      interfaces:
+        - ip: 172.20.10.21
+          interface_ref: if1
+    - host: cliente-carga
+      name: cliente-carga
+      templates:
+        - name: 'ICMP Ping'
+      groups:
+        - name: 'Cafe Planalto'
+      interfaces:
+        - ip: 172.20.20.20
+          interface_ref: if1
+    - host: db
+      name: db
+      templates:
+        - name: 'Linux by Zabbix agent'
+        - name: 'PostgreSQL by Zabbix agent 2'
+      groups:
+        - name: 'Cafe Planalto'
+      interfaces:
+        - ip: 172.20.10.22
+          interface_ref: if1
+      items:
+        - name: 'PostgreSQL — Disponibilidade TCP'
+          type: SIMPLE
+          key: 'net.tcp.service[tcp,172.20.10.22,5432]'
+          delay: 5s
+          history: 7d
+          interface_ref: if1
+          timeout: 3s
+          triggers:
+            - expression: 'last(/db/net.tcp.service[tcp,172.20.10.22,5432])=0'
+              name: 'CP - PostgreSQL inacessivel via TCP'
+              priority: DISASTER
+      macros:
+        - macro: '{$PG.CONNSTRING.AGENT2}'
+          value: 'tcp://127.0.0.1:5432'
+        - macro: '{$PG.DATABASE}'
+          value: cafeplanalto
+        - macro: '{$PG.PASSWORD}'
+          value: laboratorio_local
+        - macro: '{$PG.USER}'
+          value: cafeplanalto
+    - host: dns
+      name: dns
+      templates:
+        - name: 'Linux by Zabbix agent'
+      groups:
+        - name: 'Cafe Planalto'
+      interfaces:
+        - ip: 172.20.10.10
+          interface_ref: if1
+    - host: r-filial
+      name: r-filial
+      templates:
+        - name: 'Network Generic Device by SNMP'
+      groups:
+        - name: 'Cafe Planalto'
+      interfaces:
+        - type: SNMP
+          ip: 172.20.20.1
+          port: '161'
+          details:
+            community: cafeplanalto
+          interface_ref: if1
+    - host: r-matriz
+      name: r-matriz
+      templates:
+        - name: 'Network Generic Device by SNMP'
+      groups:
+        - name: 'Cafe Planalto'
+      interfaces:
+        - type: SNMP
+          ip: 172.20.99.1
+          port: '161'
+          details:
+            community: cafeplanalto
+          interface_ref: if1
+    - host: sonda
+      name: sonda
+      templates:
+        - name: 'ICMP Ping'
+      groups:
+        - name: 'Cafe Planalto'
+      interfaces:
+        - ip: 172.20.20.30
+          interface_ref: if1
+    - host: web
+      name: web
+      templates:
+        - name: 'Linux by Zabbix agent'
+        - name: 'Nginx by HTTP'
+      groups:
+        - name: 'Cafe Planalto'
+      interfaces:
+        - ip: 172.20.10.20
+          interface_ref: if1
+      httptests:
+        - name: 'Loja Cafe Planalto'
+          delay: 30s
+          steps:
+            - name: 'Consultar catalogo'
+              url: 'http://loja.cafeplanalto.lab/produtos'
+              posts: ''
+              timeout: 10s
+              required: nome
+              status_codes: '200'
+            - name: 'Criar pedido'
+              url: 'http://loja.cafeplanalto.lab/pedidos'
+              posts: '{"produto_id":1,"quantidade":1}'
+              headers:
+                - name: Content-Type
+                  value: application/json
+              timeout: 10s
+              required: produto_id
+              status_codes: '201'
+      macros:
+        - macro: '{$NGINX.STUB_STATUS.HOST}'
+          value: 172.20.10.20
+        - macro: '{$NGINX.STUB_STATUS.PATH}'
+          value: stub_status
+        - macro: '{$NGINX.STUB_STATUS.PORT}'
+          value: '80'
+  triggers:
+    - expression: 'last(/web/web.test.time[Loja Cafe Planalto,Consultar catalogo,resp])>0.3'
+      name: 'CP - API com resposta lenta'
+      priority: AVERAGE
+      dependencies:
+        - name: 'CP - Falha no cenario web'
+          expression: 'last(/web/web.test.fail[Loja Cafe Planalto])>0'
+    - expression: 'max(/cliente-carga/icmpping,#3)=0 and last(/r-filial/icmpping)=1'
+      name: 'CP - Cliente da filial indisponivel'
+      priority: HIGH
+      dependencies:
+        - name: 'CP - Filial inacessivel pela WAN'
+          expression: last(/r-filial/icmpping)=0
+    - expression: 'last(/web/web.test.fail[Loja Cafe Planalto])>0'
+      name: 'CP - Falha no cenario web'
+      priority: HIGH
+    - expression: last(/r-filial/icmpping)=0
+      name: 'CP - Filial inacessivel pela WAN'
+      priority: DISASTER
+      dependencies:
+        - name: 'CP - Roteador matriz indisponivel'
+          expression: 'max(/r-matriz/icmpping,#3)=0'
+    - expression: 'avg(/r-filial/icmppingsec,#3)>0.1'
+      name: 'CP - Latencia elevada na WAN'
+      priority: AVERAGE
+      dependencies:
+        - name: 'CP - Filial inacessivel pela WAN'
+          expression: last(/r-filial/icmpping)=0
+    - expression: 'avg(/r-filial/icmppingloss,#3)>5'
+      name: 'CP - Perda de pacotes na WAN'
+      priority: AVERAGE
+      dependencies:
+        - name: 'CP - Filial inacessivel pela WAN'
+          expression: last(/r-filial/icmpping)=0
+    - expression: 'max(/r-matriz/icmpping,#3)=0'
+      name: 'CP - Roteador matriz indisponivel'
+      priority: HIGH
+    - expression: 'max(/sonda/icmpping,#3)=0 and last(/r-filial/icmpping)=1'
+      name: 'CP - Sonda indisponivel'
+      priority: HIGH
+      dependencies:
+        - name: 'CP - Filial inacessivel pela WAN'
+          expression: last(/r-filial/icmpping)=0

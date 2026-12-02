@@ -1,0 +1,1105 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Planalto — Cafés Especiais</title>
+
+
+
+<style>
+    :root {
+      --bg-cream: #FBF8F1;
+      --bg-beige: #F3ECE0;
+      --bg-card: #FFFFFF;
+      --forest: #1B3B2B;
+      --forest-dark: #132A1E;
+      --brown: #4A3323;
+      --ink: #241A12;
+      --muted: #6C5D50;
+      --gold: #C69C4D;
+      --gold-soft: #E8D7B2;
+      --border: #E6DDD0;
+      --success-bg: #EEF6F0;
+      --success-text: #1B4D2E;
+      --error-bg: #FDF1F0;
+      --error-text: #8C2D25;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 2px 10px rgba(27, 59, 43, 0.05);
+      --shadow-md: 0 12px 30px rgba(27, 59, 43, 0.08);
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(251, 248, 241, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 78px;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--forest);
+      display: grid;
+      place-items: center;
+      border: 1.5px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--forest);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-link {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--brown);
+      position: relative;
+      padding: 6px 0;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background-color: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--forest);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      min-height: 540px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background-color: var(--forest-dark);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(19, 42, 30, 0.90) 0%,
+        rgba(19, 42, 30, 0.72) 48%,
+        rgba(19, 42, 30, 0.25) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+      padding: 72px 0;
+      color: #FBF8F1;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--gold-soft);
+      font-weight: 600;
+      margin-bottom: 16px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(198, 156, 77, 0.45);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 4.2vw, 3.35rem);
+      font-weight: 600;
+      line-height: 1.14;
+      letter-spacing: -0.015em;
+      margin-bottom: 20px;
+      color: #FFFFFF;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: rgba(251, 248, 241, 0.88);
+      margin-bottom: 32px;
+      max-width: 490px;
+      line-height: 1.65;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: var(--gold);
+      color: var(--forest-dark);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 14px 28px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gold);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #D4AC5D;
+      transform: translateY(-1px);
+    }
+
+    /* Catalog Section */
+    .catalog-section {
+      padding: 80px 0;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 40px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-kicker {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 600;
+      color: var(--forest);
+      line-height: 1.2;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background-color: transparent;
+      border: 1px solid var(--border);
+      color: var(--brown);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--forest);
+      color: var(--forest);
+    }
+
+    .filter-btn.active {
+      background-color: var(--forest);
+      border-color: var(--forest);
+      color: #FBF8F1;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .product-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--gold-soft);
+    }
+
+    .product-media {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background-color: var(--bg-beige);
+      overflow: hidden;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .product-media img {
+      transform: scale(1.03);
+    }
+
+    .product-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .product-category {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--forest);
+      background-color: var(--bg-beige);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .product-name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .product-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid #F1EAE0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .product-price {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--forest);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .btn-buy {
+      background-color: var(--forest);
+      color: #FBF8F1;
+      border: 1px solid var(--forest);
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease, opacity 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .btn-buy:hover:not(:disabled) {
+      background-color: var(--forest-dark);
+    }
+
+    .btn-buy:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Loading & Error States */
+    .state-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 48px 24px;
+      text-align: center;
+      max-width: 560px;
+      margin: 20px auto;
+    }
+
+    .state-box h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--forest);
+      margin-bottom: 8px;
+    }
+
+    .state-box p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .skeleton-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .skeleton-media {
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(90deg, #EFE7DA 25%, #F7F2E8 50%, #EFE7DA 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
+
+    .skeleton-body {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .skeleton-line {
+      height: 14px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #EFE7DA 25%, #F7F2E8 50%, #EFE7DA 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* About Section */
+    .about-section {
+      background-color: var(--bg-beige);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 72px 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-copy p {
+      color: var(--brown);
+      margin-top: 16px;
+      font-size: 0.98rem;
+      line-height: 1.75;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .highlight-card {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .highlight-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--forest);
+      margin-bottom: 6px;
+    }
+
+    .highlight-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: auto;
+      background-color: var(--forest-dark);
+      color: #EFE8DA;
+      padding: 56px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 40px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(232, 215, 178, 0.16);
+    }
+
+    .footer-brand .brand-name {
+      color: #FBF8F1;
+    }
+
+    .footer-desc {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: rgba(239, 232, 218, 0.78);
+      max-width: 400px;
+      line-height: 1.65;
+    }
+
+    .footer-nav-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .footer-links a {
+      color: rgba(251, 248, 241, 0.84);
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-soft);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: rgba(239, 232, 218, 0.56);
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 380px;
+    }
+
+    .toast {
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16);
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      border: 1px solid transparent;
+      animation: toastIn 0.25s ease forwards;
+    }
+
+    .toast.success {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border-color: #B7DFC2;
+    }
+
+    .toast.error {
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      border-color: #EFC2BD;
+    }
+
+    .toast-close {
+      background: none;
+      border: none;
+      color: inherit;
+      font-size: 1.1rem;
+      line-height: 1;
+      opacity: 0.7;
+      margin-left: auto;
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        height: auto;
+        padding: 14px 0;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .main-nav {
+        gap: 20px;
+      }
+      .hero {
+        min-height: 460px;
+      }
+      .hero-scrim {
+        background: rgba(19, 42, 30, 0.80);
+      }
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+      .about-highlights {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Café Planalto — Início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3C7.5 3 4 6.8 4 11.5C4 16.2 7.5 20 12 20C16.5 20 20 16.2 20 11.5C20 6.8 16.5 3 12 3Z" stroke="#C69C4D" stroke-width="1.6"></path>
+            <path d="M12.5 3.4C10.5 7.2 13.8 12.2 11.4 19.6" stroke="#C69C4D" stroke-width="1.6" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Café Planalto</span>
+          <span class="brand-sub">Cafés Especiais</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#inicio" class="nav-link active">Início</a>
+        <a href="#nossos-cafes" class="nav-link">Nossos Cafés</a>
+        <a href="#sobre-nos" class="nav-link">Sobre Nós</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <img src="/imagens/cafe-banner.jpg" alt="Embalagens de café especial Café Planalto, grãos torrados e xícara de café sobre madeira" class="hero-bg" data-stitch-original-src="1314ecc23eefac84===images/cafe_hero_banner.jpg">
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-eyebrow">Torrefação Artesanal · Origem Única</span>
+          <h1 class="hero-title">O melhor do café, da origem à sua xícara.</h1>
+          <p class="hero-desc">
+            Selecionamos grãos especiais de altitude cultivados por produtores parceiros, com torra fresca em pequenos lotes para preservar aroma, doçura e personalidade em cada preparo.
+          </p>
+          <a href="#nossos-cafes" class="btn-primary">Conheça nossos cafés</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="nossos-cafes" class="catalog-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Seleção da Torrefação</p>
+            <h2 class="section-title">Nossos Cafés</h2>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filtrar por perfil de torra">
+            <button type="button" class="filter-btn active" data-filter="todos">Todos</button>
+            <button type="button" class="filter-btn" data-filter="Torra clara">Torra clara</button>
+            <button type="button" class="filter-btn" data-filter="Torra média">Torra média</button>
+            <button type="button" class="filter-btn" data-filter="Torra escura">Torra escura</button>
+          </div>
+        </div>
+
+        <div id="catalog-root" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="sobre-nos" class="about-section">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <p class="section-kicker">Nossa História</p>
+          <h2 class="section-title">Do planalto brasileiro para o seu ritual diário</h2>
+          <p>
+            A Café Planalto nasceu do compromisso com a cafeicultura de altitude e com a torra de precisão. Cada microlote é avaliado sensorialmente, torrado sob demanda e embalado com válvula aromática para chegar à sua casa com frescor máximo.
+          </p>
+          <p>
+            Trabalhamos lado a lado com fazendas familiares da Chapada, do Cerrado e das serras baianas, valorizando processos naturais, cerejas descascadas e fermentações controladas.
+          </p>
+        </div>
+        <div class="about-highlights">
+          <div class="highlight-card">
+            <h3 class="highlight-title">Torra Fresca</h3>
+            <p class="highlight-desc">Lotes semanais em pequena escala, respeitando a curva ideal de cada grão.</p>
+          </div>
+          <div class="highlight-card">
+            <h3 class="highlight-title">100% Arábica</h3>
+            <p class="highlight-desc">Grãos especiais acima de 84 pontos na escala SCA, sem misturas.</p>
+          </div>
+          <div class="highlight-card">
+            <h3 class="highlight-title">Origem Rastreada</h3>
+            <p class="highlight-desc">Parceria direta com produtores de regiões de alta altitude.</p>
+          </div>
+          <div class="highlight-card">
+            <h3 class="highlight-title">Embalagem Protetora</h3>
+            <p class="highlight-desc">Selagem hermética com válvula desgaseificadora que preserva os óleos aromáticos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3C7.5 3 4 6.8 4 11.5C4 16.2 7.5 20 12 20C16.5 20 20 16.2 20 11.5C20 6.8 16.5 3 12 3Z" stroke="#C69C4D" stroke-width="1.6"></path>
+                <path d="M12.5 3.4C10.5 7.2 13.8 12.2 11.4 19.6" stroke="#C69C4D" stroke-width="1.6" stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">Café Planalto</span>
+              <span class="brand-sub">Cafés Especiais</span>
+            </span>
+          </div>
+          <p class="footer-desc">
+            Torrefação independente dedicada a cafés especiais brasileiros, unindo origem rastreada, equilíbrio sensorial e entrega ágil.
+          </p>
+        </div>
+
+        <div>
+          <p class="footer-nav-title">Navegação</p>
+          <div class="footer-links">
+            <a href="#inicio">Início</a>
+            <a href="#nossos-cafes">Nossos Cafés</a>
+            <a href="#sobre-nos">Sobre Nós</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Café Planalto — Todos os direitos reservados.</span>
+        <span>Projeto acadêmico de infraestrutura de redes e monitoramento</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container" aria-live="assertive"></div>
+
+  <script>
+    (function () {
+      const catalogRoot = document.getElementById('catalog-root');
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const toastContainer = document.getElementById('toast-container');
+
+      let allProducts = [];
+      let catalogState = "loading";
+      let activeFilter = 'todos';
+
+      const IMAGE_MAP = [
+        { match: 'planalto classico', src: '/imagens/cafe-planalto-classico.jpg' },
+        { match: 'serra do periperi', src: '/imagens/cafe-serra-do-periperi.jpg' },
+        { match: 'reserva da chapada', src: '/imagens/cafe-reserva-da-chapada.jpg' },
+        { match: 'espresso intenso', src: '/imagens/cafe-espresso-intenso.jpg' },
+        { match: 'microlote frutado', src: '/imagens/cafe-microlote-frutado.jpg' },
+        { match: 'blend da casa', src: '/imagens/cafe-blend-da-casa.jpg' }
+      ];
+
+
+      function normalizeText(value) {
+        return String(value || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .trim();
+      }
+
+      function resolveProductImage(product) {
+        const nameNorm = normalizeText(product.nome);
+        const found = IMAGE_MAP.find((entry) => nameNorm.includes(entry.match));
+        return found ? found.src : '';
+      }
+
+
+      function formatPrice(value) {
+        const numeric = Number(value);
+        if (Number.isNaN(numeric)) return 'R$ 0,00';
+        return numeric.toLocaleString('pt-BR', {
+          style: 'currency',
+          currency: 'BRL'
+        });
+      }
+
+      function showToast(message, type) {
+        const toast = document.createElement('div');
+        toast.className = 'toast ' + (type === 'error' ? 'error' : 'success');
+        toast.setAttribute('role', 'status');
+
+        const textSpan = document.createElement('span');
+        textSpan.textContent = message;
+
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'toast-close';
+        closeBtn.setAttribute('aria-label', 'Fechar notificação');
+        closeBtn.textContent = '×';
+        closeBtn.addEventListener('click', () => toast.remove());
+
+        toast.appendChild(textSpan);
+        toast.appendChild(closeBtn);
+        toastContainer.appendChild(toast);
+
+        setTimeout(() => {
+          if (toast.parentNode) toast.remove();
+        }, 4500);
+      }
+
+      function renderLoading() {
+        const grid = document.createElement('div');
+        grid.className = 'products-grid';
+        for (let i = 0; i < 6; i++) {
+          const card = document.createElement('div');
+          card.className = 'skeleton-card';
+          card.innerHTML =
+            '<div class="skeleton-media"></div>' +
+            '<div class="skeleton-body">' +
+            '  <div class="skeleton-line" style="width: 38%;"></div>' +
+            '  <div class="skeleton-line" style="width: 78%; height: 20px;"></div>' +
+            '  <div class="skeleton-line" style="width: 45%; margin-top: 12px;"></div>' +
+            '</div>';
+          grid.appendChild(card);
+        }
+        catalogRoot.innerHTML = '';
+        catalogRoot.appendChild(grid);
+      }
+
+      function renderError(message) {
+        catalogState = "error";
+        allProducts = [];
+        catalogRoot.innerHTML = '';
+        const box = document.createElement('div');
+        box.className = 'state-box';
+
+        const title = document.createElement('h3');
+        title.textContent = 'Falha ao carregar o catálogo';
+
+        const desc = document.createElement('p');
+        desc.textContent = message || 'Não foi possível carregar os cafés da API neste momento. Verifique a conexão e tente novamente.';
+
+        const retryBtn = document.createElement('button');
+        retryBtn.type = 'button';
+        retryBtn.className = 'btn-buy';
+        retryBtn.textContent = 'Tentar novamente';
+        retryBtn.addEventListener('click', loadProducts);
+
+        box.appendChild(title);
+        box.appendChild(desc);
+        box.appendChild(retryBtn);
+        catalogRoot.appendChild(box);
+      }
+
+      function renderProducts() {
+        if (catalogState !== "ready") return;
+        const filtered = activeFilter === 'todos'
+          ? allProducts
+          : allProducts.filter((p) => normalizeText(p.categoria) === normalizeText(activeFilter));
+
+        if (!filtered.length) {
+          catalogRoot.innerHTML = '';
+          const box = document.createElement('div');
+          box.className = 'state-box';
+          const title = document.createElement('h3');
+          title.textContent = 'Nenhum café encontrado';
+          const desc = document.createElement('p');
+          desc.textContent = 'Não há produtos disponíveis para esta categoria no momento.';
+          box.appendChild(title);
+          box.appendChild(desc);
+          catalogRoot.appendChild(box);
+          return;
+        }
+
+        const grid = document.createElement('div');
+        grid.className = 'products-grid';
+
+        filtered.forEach((product) => {
+          const card = document.createElement('article');
+          card.className = 'product-card';
+
+          const media = document.createElement('div');
+          media.className = 'product-media';
+
+          const img = document.createElement('img');
+          const imagem = resolveProductImage(product);
+          if (imagem) img.src = imagem;
+          else img.hidden = true;
+          img.alt = product.nome;
+          media.appendChild(img);
+
+          const body = document.createElement('div');
+          body.className = 'product-body';
+
+          const cat = document.createElement('span');
+          cat.className = 'product-category';
+          cat.textContent = product.categoria;
+
+          const name = document.createElement('h3');
+          name.className = 'product-name';
+          name.textContent = product.nome;
+
+          const footer = document.createElement('div');
+          footer.className = 'product-footer';
+
+          const price = document.createElement('span');
+          price.className = 'product-price';
+          price.textContent = formatPrice(product.preco);
+
+          const buyBtn = document.createElement('button');
+          buyBtn.type = 'button';
+          buyBtn.className = 'btn-buy';
+          buyBtn.textContent = 'Comprar agora';
+          buyBtn.addEventListener('click', () => handleOrder(product, buyBtn));
+
+          footer.appendChild(price);
+          footer.appendChild(buyBtn);
+
+          body.appendChild(cat);
+          body.appendChild(name);
+          body.appendChild(footer);
+
+          card.appendChild(media);
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+
+        catalogRoot.innerHTML = '';
+        catalogRoot.appendChild(grid);
+      }
+
+      async function handleOrder(product, buttonEl) {
+        const originalText = buttonEl.textContent;
+        buttonEl.disabled = true;
+        buttonEl.textContent = 'Registrando...';
+
+        try {
+          const response = await fetch('/pedidos', {
+            cache: "no-store",
+            signal: AbortSignal.timeout(20000),
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              produto_id: product.id,
+              quantidade: 1
+            })
+          });
+
+          if (response.status !== 201) {
+            throw new Error('HTTP ' + response.status);
+          }
+          const pedido = await response.json();
+          if (!Number.isInteger(Number(pedido.id)) || Number(pedido.id) <= 0 || Number(pedido.produto_id) !== Number(product.id) || Number(pedido.quantidade) !== 1) {
+            throw new Error('Resposta de pedido inválida');
+          }
+
+          showToast('Pedido de "' + product.nome + '" registrado com sucesso!', 'success');
+        } catch (err) {
+          showToast('Não foi possível registrar o pedido. Tente novamente em instantes.', 'error');
+        } finally {
+          buttonEl.disabled = false;
+          buttonEl.textContent = originalText;
+        }
+      }
+
+      async function loadProducts() {
+        catalogState = "loading";
+        allProducts = [];
+        renderLoading();
+        try {
+          const response = await fetch('/produtos', {
+            cache: 'no-store',
+            signal: AbortSignal.timeout(20000),
+            headers: { 'Accept': 'application/json' }
+          });
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          const data = await response.json();
+          if (!Array.isArray(data) || !data.every(p => p && Number.isInteger(p.id) && p.id > 0 && typeof p.nome === 'string' && typeof p.categoria === 'string' && Number.isFinite(Number(p.preco)) && Number(p.preco) > 0)) {
+            throw new Error('Catálogo inválido');
+          }
+          allProducts = data;
+          catalogState = "ready";
+          renderProducts();
+        } catch (err) {
+          renderError('Não foi possível carregar os produtos. Tente novamente.');
+        }
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.getAttribute('data-filter') || 'todos';
+          renderProducts();
+        });
+      });
+
+      navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          navLinks.forEach((item) => item.classList.remove('active'));
+          link.classList.add('active');
+        });
+      });
+
+      loadProducts();
+    })();
+  </script>
+
+
+</body></html>
