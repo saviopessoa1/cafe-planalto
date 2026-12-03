@@ -34,7 +34,7 @@ Adapte o caminho caso o repositório esteja em outro diretório. O acesso por lo
 |Zabbix|http://localhost:8081|
 |Grafana|http://localhost:3000|
 
-Zabbix: usuário inicial Admin. Grafana: usuário inicial admin, senha inicial admin, salvo alteração prévia. Os acessos publicados no host são conveniência administrativa; a prova da WAN é feita a partir da filial.
+Zabbix: usuário inicial "Admin". Grafana: usuário inicial "admin", senha inicial "admin", salvo alteração prévia. Os acessos publicados no host são conveniência administrativa; a prova da WAN é feita a partir da filial.
 
 ## Arquitetura
 
